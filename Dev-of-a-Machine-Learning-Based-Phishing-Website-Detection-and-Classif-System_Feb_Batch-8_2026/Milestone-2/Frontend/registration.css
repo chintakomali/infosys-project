@@ -1,0 +1,74 @@
+
+
+.registration-container {
+    min-height: calc(100vh - 4rem);
+}
+
+
+input:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+
+.password-strength {
+    height: 4px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.password-strength.weak {
+    background-color: #ef4444;
+    width: 33%;
+}
+
+.password-strength.medium {
+    background-color: #f59e0b;
+    width: 66%;
+}
+
+.password-strength.strong {
+    background-color: #10b981;
+    width: 100%;
+}
+
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.4s ease-in-out;
+}
+
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+input:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+
+@media (max-width: 640px) {
+    .max-w-md {
+        padding: 1.5rem;
+    }
+}

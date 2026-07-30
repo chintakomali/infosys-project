@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze - URLPredictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- Top Navbar -->
+<nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-30 h-16">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div class="flex justify-between items-center h-full">
+            <div class="flex items-center">
+                <a href="dashboard.html" class="text-2xl font-bold text-indigo-600">URLPredictor</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div id="userInfo" class="hidden">
+                    <span id="userName" class="text-gray-700 mr-4 font-medium text-sm"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium transition">Logout</button>
+                </div>
+                <div id="authButtons" class="space-x-2">
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
+                    <a href="registration.html" class="bg-indigo-600 text-white hover:bg-indigo-700 px-4 py-2 rounded-md text-sm font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Layout -->
+<div class="flex" style="min-height: 100vh; padding-top: 4rem;">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-indigo-800 text-white flex flex-col fixed left-0 bottom-0 z-20 shadow-xl" style="top: 4rem;">
+        <div class="px-6 py-5 border-b border-indigo-700">
+            <p class="text-xs uppercase tracking-widest text-indigo-300 font-semibold">Navigation Bar</p>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            <!-- Dashboard -->
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Dashboard
+            </a>
+            <!-- Scan URL -->
+            <a href="scan.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Scan URL
+            </a>
+            <!-- Analyze (active) -->
+            <a href="analyze.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white border-l-4 border-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Analyze
+            </a>
+            <!-- History -->
+            <a href="history.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                History
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-gradient-to-br from-cyan-50 to-blue-100 p-8 overflow-y-auto" style="margin-left: 16rem;">
+
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">URL Analysis Overview</h2>
+                <p class="text-xl text-gray-600">Visual breakdown of all URLs you have analyzed.</p>
+            </div>
+
+            <!-- Charts Card -->
+            <div class="bg-white rounded-xl shadow-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Your URL Analysis Overview</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <div class="max-w-md mx-auto w-full h-[400px]">
+                        <canvas id="analysisChart"></canvas>
+                    </div>
+                    <div class="w-full h-[400px]">
+                        <canvas id="daywiseChart"></canvas>
+                    </div>
+                </div>
+                <div id="noDataMessage" class="hidden text-center text-gray-500 py-8">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p class="text-lg">No URL analysis history yet</p>
+                    <p class="text-sm text-gray-400 mt-2">Start checking URLs to see your analysis statistics</p>
+                    <a href="scan.html" class="inline-block mt-4 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition">Scan Your First URL</a>
+                </div>
+
+                <div class="mt-10 border-t border-gray-200 pt-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Monthly Search Calendar</h4>
+                        <div class="flex items-center gap-2">
+                            <button id="prevYearBtn" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100" type="button" aria-label="Previous year">&laquo; Year</button>
+                            <button id="prevMonthBtn" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100" type="button" aria-label="Previous month">&lsaquo; Month</button>
+                            <span id="calendarMonthYear" class="px-3 py-1.5 text-sm font-semibold text-gray-800 bg-gray-100 rounded-lg min-w-[140px] text-center"></span>
+                            <button id="nextMonthBtn" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100" type="button" aria-label="Next month">Month &rsaquo;</button>
+                            <button id="nextYearBtn" class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100" type="button" aria-label="Next year">Year &raquo;</button>
+                        </div>
+                    </div>
+                    <div class="submission-calendar-wrap">
+                        <div class="calendar-weekdays" aria-hidden="true">
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+                        <div id="submissionCalendarGrid" class="submission-calendar-grid" aria-label="Monthly searches calendar"></div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-xs text-gray-600">
+                        <span>Less</span>
+                        <span class="cal-legend cal-level-0"></span>
+                        <span class="cal-legend cal-level-1"></span>
+                        <span class="cal-legend cal-level-2"></span>
+                        <span class="cal-legend cal-level-3"></span>
+                        <span class="cal-legend cal-level-4"></span>
+                        <span>More</span>
+                    </div>
+                    <div id="calendarTooltip" class="calendar-tooltip" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <button
+        id="chatToggleBtn"
+        onclick="toggleChatWidget()"
+        class="h-14 w-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition transform hover:scale-105"
+        aria-label="Open URL Predictor Chatbot"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-4 4v-4z" />
+        </svg>
+    </button>
+</div>
+
+<!-- Chatbot Widget -->
+<div id="chatWidget" class="hidden fixed bottom-24 right-6 w-[92vw] max-w-sm md:max-w-md h-[70vh] max-h-[560px] z-50 chat-widget-normal">
+    <div class="h-full bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+        <div class="bg-indigo-600 px-4 py-3 text-white flex items-center justify-between">
+            <div>
+                <h4 class="font-semibold text-sm">URL Predictor Chatbot</h4>
+                <p class="text-xs text-indigo-100">Phishing guidance and platform help</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleChatMaximize()" id="chatMaximizeBtn" class="text-indigo-100 hover:text-white" aria-label="Maximize chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" />
+                    </svg>
+                </button>
+                <button onclick="toggleChatWidget()" class="text-indigo-100 hover:text-white" aria-label="Close chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+        <div id="chatError" class="hidden px-4 py-2 text-xs text-red-700 bg-red-50 border-t border-red-100"></div>
+        <div class="p-3 border-t border-gray-200 bg-white">
+            <div class="flex items-end gap-2">
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Ask about phishing, URLs, or dashboard features..."
+                    class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                    id="chatSendBtn"
+                    onclick="sendChatMessage()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .chat-widget-maximized {
+        position: fixed !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important;
+    }
+    .chat-widget-maximized .h-full {
+        height: 100vh !important;
+    }
+
+    .submission-calendar-wrap {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        background: #fafafa;
+        padding: 0.65rem;
+        max-width: 560px;
+    }
+
+    .calendar-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.3rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .calendar-weekdays span {
+        text-align: center;
+        font-size: 0.68rem;
+        color: #6b7280;
+        font-weight: 600;
+    }
+
+    .submission-calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.28rem;
+    }
+
+    .cal-day,
+    .cal-empty {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 0.4rem;
+    }
+
+    .cal-empty {
+        background: transparent;
+    }
+
+    .cal-day {
+        border: 1px solid #e5e7eb;
+        font-size: 0.64rem;
+        font-weight: 600;
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cal-day:hover {
+        transform: translateY(-1px);
+        border-color: #4f46e5;
+        box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    .cal-level-0 { background: #f3f4f6; }
+    .cal-level-1 { background: #dbeafe; }
+    .cal-level-2 { background: #93c5fd; }
+    .cal-level-3 { background: #60a5fa; }
+    .cal-level-4 { background: #2563eb; color: #fff; }
+
+    .cal-legend {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        border: 1px solid #d1d5db;
+        display: inline-block;
+    }
+
+    .calendar-tooltip {
+        position: fixed;
+        display: none;
+        background: #111827;
+        color: #fff;
+        font-size: 0.75rem;
+        line-height: 1.3;
+        padding: 0.45rem 0.55rem;
+        border-radius: 0.45rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+        z-index: 70;
+        max-width: 240px;
+    }
+</style>
+
+<script>
+    const API_BASE_URL = "http://127.0.0.1:8000";
+    let analysisChart = null;
+    let daywiseChart = null;
+    let predictionDateCounts = {};
+    let monthlyMaxCount = 1;
+    let calendarDateCursor = new Date();
+    let chatInitialized = false;
+    let chatLoading = false;
+    let chatMaximized = false;
+
+    window.addEventListener('load', function () {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const userInfo = document.getElementById('userInfo');
+        const authButtons = document.getElementById('authButtons');
+        const userName = document.getElementById('userName');
+
+        if (user) {
+            userName.textContent = `Welcome, ${user.full_name}`;
+            userInfo.classList.remove('hidden');
+            authButtons.classList.add('hidden');
+            loadUserHistory(user);
+        } else {
+            window.location.href = 'login.html';
+        }
+
+        setupCalendarControls();
+        renderSubmissionCalendar();
+
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    });
+
+    function logout() {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+    }
+
+    function getCurrentUserId(user) {
+        const rawId = user && (user.id ?? user.user_id);
+        const parsed = Number(rawId);
+        return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    async function loadUserHistory(user) {
+        try {
+            const userId = getCurrentUserId(user);
+            const params = new URLSearchParams();
+            if (userId !== null) {
+                params.set('user_id', String(userId));
+            }
+            if (user && user.email) {
+                params.set('email', user.email);
+            }
+
+            const response = await fetch(`${API_BASE_URL}/history/predictions?${params.toString()}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (response.ok) {
+                const predictions = await response.json();
+                predictionDateCounts = buildPredictionDateCounts(predictions);
+                monthlyMaxCount = Math.max(1, ...Object.values(predictionDateCounts), 1);
+                renderSubmissionCalendar();
+
+                if (predictions.length > 0) {
+                    updateAnalysisChart(predictions);
+                } else {
+                    document.getElementById('noDataMessage').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('noDataMessage').classList.remove('hidden');
+                predictionDateCounts = {};
+                monthlyMaxCount = 1;
+                renderSubmissionCalendar();
+            }
+        } catch (error) {
+            console.error('Error loading history:', error);
+            document.getElementById('noDataMessage').classList.remove('hidden');
+            predictionDateCounts = {};
+            monthlyMaxCount = 1;
+            renderSubmissionCalendar();
+        }
+    }
+
+    function setupCalendarControls() {
+        document.getElementById('prevMonthBtn').addEventListener('click', function () {
+            calendarDateCursor = new Date(calendarDateCursor.getFullYear(), calendarDateCursor.getMonth() - 1, 1);
+            renderSubmissionCalendar();
+        });
+
+        document.getElementById('nextMonthBtn').addEventListener('click', function () {
+            calendarDateCursor = new Date(calendarDateCursor.getFullYear(), calendarDateCursor.getMonth() + 1, 1);
+            renderSubmissionCalendar();
+        });
+
+        document.getElementById('prevYearBtn').addEventListener('click', function () {
+            calendarDateCursor = new Date(calendarDateCursor.getFullYear() - 1, calendarDateCursor.getMonth(), 1);
+            renderSubmissionCalendar();
+        });
+
+        document.getElementById('nextYearBtn').addEventListener('click', function () {
+            calendarDateCursor = new Date(calendarDateCursor.getFullYear() + 1, calendarDateCursor.getMonth(), 1);
+            renderSubmissionCalendar();
+        });
+    }
+
+    function buildPredictionDateCounts(predictions) {
+        const counts = {};
+        predictions.forEach(function (prediction) {
+            const date = new Date(prediction.created_at);
+            const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            counts[key] = (counts[key] || 0) + 1;
+        });
+        return counts;
+    }
+
+    function getCalendarLevel(count) {
+        if (count <= 0) return 0;
+        const ratio = count / monthlyMaxCount;
+        if (ratio <= 0.25) return 1;
+        if (ratio <= 0.5) return 2;
+        if (ratio <= 0.75) return 3;
+        return 4;
+    }
+
+    function renderSubmissionCalendar() {
+        const calendarGrid = document.getElementById('submissionCalendarGrid');
+        const monthYearLabel = document.getElementById('calendarMonthYear');
+        if (!calendarGrid || !monthYearLabel) return;
+
+        const year = calendarDateCursor.getFullYear();
+        const month = calendarDateCursor.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const startWeekday = firstDay.getDay();
+
+        monthYearLabel.textContent = calendarDateCursor.toLocaleDateString('en-US', {
+            month: 'long',
+            year: 'numeric'
+        });
+
+        calendarGrid.innerHTML = '';
+
+        for (let i = 0; i < startWeekday; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.className = 'cal-empty';
+            calendarGrid.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const submissionCount = predictionDateCounts[dateKey] || 0;
+            const level = getCalendarLevel(submissionCount);
+
+            const dayCell = document.createElement('div');
+            dayCell.className = `cal-day cal-level-${level}`;
+            dayCell.textContent = String(day);
+            dayCell.setAttribute('data-date', dateKey);
+            dayCell.setAttribute('data-count', String(submissionCount));
+
+            dayCell.addEventListener('mouseenter', function (event) {
+                showCalendarTooltip(event.currentTarget, dateKey, submissionCount);
+            });
+
+            dayCell.addEventListener('mousemove', function (event) {
+                moveCalendarTooltip(event.clientX, event.clientY);
+            });
+
+            dayCell.addEventListener('mouseleave', function () {
+                hideCalendarTooltip();
+            });
+
+            calendarGrid.appendChild(dayCell);
+        }
+    }
+
+    function showCalendarTooltip(cell, dateKey, count) {
+        const tooltip = document.getElementById('calendarTooltip');
+        if (!tooltip || !cell) return;
+
+        const parsedDate = new Date(`${dateKey}T00:00:00`);
+        const readableDate = parsedDate.toLocaleDateString('en-US', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+
+        const label = count === 1 ? 'search' : 'searches';
+        tooltip.textContent = `${count} ${label} on ${readableDate}`;
+        tooltip.style.display = 'block';
+
+        const rect = cell.getBoundingClientRect();
+        moveCalendarTooltip(rect.left + rect.width / 2, rect.top);
+    }
+
+    function moveCalendarTooltip(clientX, clientY) {
+        const tooltip = document.getElementById('calendarTooltip');
+        if (!tooltip || tooltip.style.display !== 'block') return;
+
+        const xOffset = 12;
+        const yOffset = 12;
+        const tooltipWidth = tooltip.offsetWidth;
+        const tooltipHeight = tooltip.offsetHeight;
+
+        let left = clientX + xOffset;
+        let top = clientY - tooltipHeight - yOffset;
+
+        if (left + tooltipWidth > window.innerWidth - 8) {
+            left = window.innerWidth - tooltipWidth - 8;
+        }
+
+        if (top < 8) {
+            top = clientY + yOffset;
+        }
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    }
+
+    function hideCalendarTooltip() {
+        const tooltip = document.getElementById('calendarTooltip');
+        if (!tooltip) return;
+        tooltip.style.display = 'none';
+    }
+
+    function updateAnalysisChart(predictions) {
+        const phishingCount = predictions.filter(p => p.result.includes('Phishing')).length;
+        const legitimateCount = predictions.length - phishingCount;
+
+        const ctx = document.getElementById('analysisChart').getContext('2d');
+        if (analysisChart) analysisChart.destroy();
+
+        analysisChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Phishing Websites', 'Legitimate Websites'],
+                datasets: [{
+                    data: [phishingCount, legitimateCount],
+                    backgroundColor: ['rgba(239, 68, 68, 0.8)', 'rgba(34, 197, 94, 0.8)'],
+                    borderColor: ['rgba(239, 68, 68, 1)', 'rgba(34, 197, 94, 1)'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, font: { size: 14 } }
+                    },
+                    title: {
+                        display: true,
+                        text: `Total URLs Analyzed: ${predictions.length}`,
+                        font: { size: 16, weight: 'bold' },
+                        padding: { bottom: 20 }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const value = context.parsed || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return `${context.label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('noDataMessage').classList.add('hidden');
+        updateDaywiseChart(predictions);
+    }
+
+    function updateDaywiseChart(predictions) {
+        const today = new Date();
+        const legitimateCounts = {};
+        const phishingCounts = {};
+        const labels = [];
+
+        for (let i = 6; i >= 0; i--) {
+            const date = new Date(today);
+            date.setHours(0, 0, 0, 0);
+            date.setDate(today.getDate() - i);
+            const key = date.toISOString().slice(0, 10);
+            legitimateCounts[key] = 0;
+            phishingCounts[key] = 0;
+            labels.push(date.toLocaleDateString('en-US', { weekday: 'short' }));
+        }
+
+        predictions.forEach(prediction => {
+            const createdAt = new Date(prediction.created_at);
+            createdAt.setHours(0, 0, 0, 0);
+            const key = createdAt.toISOString().slice(0, 10);
+            if (Object.prototype.hasOwnProperty.call(legitimateCounts, key)) {
+                if (prediction.result.includes('Phishing')) {
+                    phishingCounts[key] += 1;
+                } else {
+                    legitimateCounts[key] += 1;
+                }
+            }
+        });
+
+        const legitimateData = Object.values(legitimateCounts);
+        const phishingData = Object.values(phishingCounts);
+        const maxCount = Math.max(1, ...legitimateData, ...phishingData);
+        const ctx = document.getElementById('daywiseChart').getContext('2d');
+        if (daywiseChart) daywiseChart.destroy();
+
+        daywiseChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Legitimate',
+                    data: legitimateData,
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    backgroundColor: 'rgba(34, 197, 94, 0.18)',
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: 'rgba(34, 197, 94, 1)',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    tension: 0.35,
+                    fill: false
+                }, {
+                    label: 'Phishing',
+                    data: phishingData,
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.18)',
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: 'rgba(239, 68, 68, 1)',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    tension: 0.35,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Legitimate vs Phishing Submissions (Last 7 Days)',
+                        font: { size: 15, weight: 'bold' },
+                        padding: { bottom: 16 }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Days' },
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: maxCount + 1,
+                        ticks: { stepSize: 1 },
+                        title: { display: true, text: 'Number of Submissions' }
+                    }
+                }
+            }
+        });
+    }
+
+    function toggleChatWidget() {
+        const widget = document.getElementById('chatWidget');
+        widget.classList.toggle('hidden');
+        if (!chatInitialized) {
+            addChatMessage('bot', 'Hello! I am your URL Predictor Chatbot. Ask me about phishing attacks, suspicious URL signs, why a URL may be flagged, or how to use the platform.');
+            chatInitialized = true;
+        }
+    }
+
+    function toggleChatMaximize() {
+        const widget = document.getElementById('chatWidget');
+        const maximizeBtn = document.getElementById('chatMaximizeBtn');
+        chatMaximized = !chatMaximized;
+        if (chatMaximized) {
+            widget.classList.add('chat-widget-maximized');
+            widget.classList.remove('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10H3L3 20h20V10h-10m0 0V3m0 7l7-7" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Restore chatbot');
+        } else {
+            widget.classList.remove('chat-widget-maximized');
+            widget.classList.add('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Maximize chatbot');
+        }
+    }
+
+    function escapeChatHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatChatMessage(text) {
+        return escapeChatHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-gray-900">$1</strong>')
+            .replace(/\n/g, '<br>');
+    }
+
+    function addChatMessage(sender, text) {
+        const chatMessages = document.getElementById('chatMessages');
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+            ? 'max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-indigo-600 text-white shadow'
+            : 'max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-white text-gray-800 border border-gray-200 shadow-sm';
+        if (sender === 'bot') {
+            bubble.innerHTML = formatChatMessage(text);
+        } else {
+            bubble.innerHTML = escapeChatHtml(text).replace(/\n/g, '<br>');
+        }
+        wrapper.appendChild(bubble);
+        chatMessages.appendChild(wrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setChatLoading(isLoading) {
+        chatLoading = isLoading;
+        const sendBtn = document.getElementById('chatSendBtn');
+        const chatInput = document.getElementById('chatInput');
+        sendBtn.disabled = isLoading;
+        chatInput.disabled = isLoading;
+        sendBtn.textContent = isLoading ? 'Sending...' : 'Send';
+    }
+
+    function showChatError(message) {
+        const errorBar = document.getElementById('chatError');
+        errorBar.textContent = message;
+        errorBar.classList.remove('hidden');
+    }
+
+    function clearChatError() {
+        document.getElementById('chatError').classList.add('hidden');
+    }
+
+    async function sendChatMessage() {
+        if (chatLoading) return;
+        const chatInput = document.getElementById('chatInput');
+        const message = chatInput.value.trim();
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!message) return;
+
+        clearChatError();
+        addChatMessage('user', message);
+        chatInput.value = '';
+        setChatLoading(true);
+
+        try {
+            const payload = {
+                message,
+                user_id: user ? user.id : null,
+                context: 'Analyze page. User is viewing URL analysis charts and statistics.'
+            };
+            const response = await fetch(`${API_BASE_URL}/chatbot/query`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                let reason = `Chatbot request failed with status ${response.status}`;
+                try {
+                    const errBody = await response.json();
+                    if (errBody && errBody.detail) reason = errBody.detail;
+                } catch (_) {}
+                throw new Error(reason);
+            }
+            const data = await response.json();
+            addChatMessage('bot', data.reply || 'I could not generate a response right now.');
+            if (data.source && String(data.source).startsWith('fallback')) {
+                showChatError(`AI provider issue detected (${data.source}). Check GEMINI_API_KEY and model access.`);
+            }
+        } catch (error) {
+            showChatError(error.message || 'Unable to contact chatbot service.');
+            addChatMessage('bot', 'I am having trouble connecting right now. Please try again in a moment.');
+        } finally {
+            setChatLoading(false);
+        }
+    }
+</script>
+</body>
+</html>

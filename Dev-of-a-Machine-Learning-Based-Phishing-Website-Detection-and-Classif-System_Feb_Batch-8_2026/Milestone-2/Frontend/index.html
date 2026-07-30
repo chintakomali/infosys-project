@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URLPredictor - Phishing Website Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-cyan-50 to-blue-100 min-h-screen">
+    
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">URLPredictor</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#about" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">About</a>
+                    <a href="#features" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">Features</a>
+                    <a href="#analyze" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition">Analyze</a>
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 px-4 py-2 rounded-md text-sm font-medium transition">Sign In</a>
+                    <a href="registration.html" class="bg-indigo-600 text-white hover:bg-indigo-700 px-6 py-2 rounded-md text-sm font-medium transition">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6">
+                <span class="gradient-text">Protect Yourself from</span><br>
+                <span class="text-gray-900">Phishing Attacks</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                Advanced AI-powered phishing detection system that analyzes URLs in real-time to keep you safe from malicious websites and cyber threats.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="registration.html" class="bg-indigo-600 text-white hover:bg-indigo-700 px-8 py-4 rounded-lg text-lg font-semibold transition transform hover:scale-105 shadow-lg">
+                    Start Protecting Now
+                </a>
+                <a href="#features" class="bg-white text-indigo-600 hover:bg-gray-50 px-8 py-4 rounded-lg text-lg font-semibold transition border-2 border-indigo-600">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-indigo-600 mb-2">99.5%</div>
+                    <div class="text-gray-600">Detection Accuracy</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-indigo-600 mb-2">&lt;1s</div>
+                    <div class="text-gray-600">Average Analysis Time</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-indigo-600 mb-2">24/7</div>
+                    <div class="text-gray-600">Real-time Protection</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Why Choose URLPredictor?</h2>
+                <p class="text-xl text-gray-600">Advanced features to protect you from cyber threats</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Real-time Protection</h3>
+                    <p class="text-gray-600">Instant analysis of URLs to detect phishing attempts before you click. Stay protected 24/7 with our always-on security system.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">AI-Powered Detection</h3>
+                    <p class="text-gray-600">Advanced machine learning algorithms analyze multiple URL features to provide highly accurate phishing detection results.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">History Tracking</h3>
+                    <p class="text-gray-600">Keep track of all analyzed URLs and results in your personal dashboard. Review past scans anytime.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Lightning Fast</h3>
+                    <p class="text-gray-600">Get results in under a second. Our optimized system ensures quick analysis without compromising accuracy.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Secure & Private</h3>
+                    <p class="text-gray-600">Your data is encrypted and secure. We respect your privacy and never share your information with third parties.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg feature-card">
+                    <div class="text-indigo-600 mb-4">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">User Dashboard</h3>
+                    <p class="text-gray-600">Personalized dashboard to manage your scans, view statistics, and access all features in one place.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="analyze" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">How URLPredictor Works</h2>
+                <p class="text-xl text-gray-600">Simple, fast, and effective phishing detection</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-indigo-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl font-bold text-indigo-600">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Enter URL</h3>
+                    <p class="text-gray-600">Paste the suspicious URL you want to check</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-indigo-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl font-bold text-indigo-600">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">AI Analysis</h3>
+                    <p class="text-gray-600">Our ML model analyzes 30+ URL features</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-indigo-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl font-bold text-indigo-600">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Get Results</h3>
+                    <p class="text-gray-600">Receive instant verdict with confidence score</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-indigo-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl font-bold text-indigo-600">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Stay Safe</h3>
+                    <p class="text-gray-600">Make informed decisions about website safety</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-gradient-to-r from-indigo-600 to-purple-600">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-4xl font-extrabold mb-6">Ready to Protect Yourself?</h2>
+            <p class="text-xl mb-8">Join thousands of users who trust URLPredictor to keep them safe online</p>
+            <a href="registration.html" class="bg-white text-indigo-600 hover:bg-gray-100 px-8 py-4 rounded-lg text-lg font-semibold transition transform hover:scale-105 inline-block shadow-lg">
+                Get Started for Free
+            </a>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="mb-2"><span class="text-2xl font-bold text-indigo-400">URLPredictor</span></p>
+            <p class="text-gray-400">&copy; 2026 URLPredictor. Advanced Machine Learning Based Phishing Detection System.</p>
+            <p class="text-gray-400 mt-2">Protecting users from cyber threats, one URL at a time.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

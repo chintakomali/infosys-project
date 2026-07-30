@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - URLPredictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- Top Navbar -->
+<nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-30 h-16">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div class="flex justify-between items-center h-full">
+            <div class="flex items-center">
+                <a href="dashboard.html" class="text-2xl font-bold text-indigo-600">URLPredictor</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div id="userInfo" class="hidden">
+                    <span id="userName" class="text-gray-700 mr-4 font-medium text-sm"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium transition">Logout</button>
+                </div>
+                <div id="authButtons" class="space-x-2">
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
+                    <a href="registration.html" class="bg-indigo-600 text-white hover:bg-indigo-700 px-4 py-2 rounded-md text-sm font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Layout -->
+<div class="flex" style="min-height: 100vh; padding-top: 4rem;">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-indigo-800 text-white flex flex-col fixed left-0 bottom-0 z-20 shadow-xl" style="top: 4rem;">
+        <div class="px-6 py-5 border-b border-indigo-700">
+            <p class="text-xs uppercase tracking-widest text-indigo-300 font-semibold">Navigation Bar</p>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            <!-- Dashboard -->
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Dashboard
+            </a>
+            <!-- Scan URL -->
+            <a href="scan.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Scan URL
+            </a>
+            <!-- Analyze -->
+            <a href="analyze.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Analyze
+            </a>
+            <!-- History (active) -->
+            <a href="history.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white border-l-4 border-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                History
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-gradient-to-br from-cyan-50 to-blue-100 p-8 overflow-y-auto" style="margin-left: 16rem;">
+
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Search History</h2>
+                <p class="text-xl text-gray-600">All URLs you have previously scanned, sorted by most recent.</p>
+            </div>
+
+            <!-- History Card -->
+            <div class="bg-white rounded-xl shadow-2xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Your Search History</h3>
+                <div class="mb-6 p-4 rounded-xl border border-gray-200 bg-gray-50 space-y-3">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label for="resultFilter" class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Result Type</label>
+                            <select id="resultFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="all">All</option>
+                                <option value="phishing">Phishing</option>
+                                <option value="legitimate">Legitimate</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="dateRangeFilter" class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Date Range</label>
+                            <select id="dateRangeFilter" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="7days">Last 7 Days</option>
+                                <option value="30days">Last 30 Days</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Confidence Range</label>
+                            <div class="flex items-center gap-2">
+                                <input id="confidenceMin" type="number" min="0" max="100" value="0" class="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                                <span class="text-gray-400 text-sm">to</span>
+                                <input id="confidenceMax" type="number" min="0" max="100" value="100" class="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div id="customDateRange" class="hidden">
+                            <label for="dateFrom" class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">From</label>
+                            <input id="dateFrom" type="date" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+
+                        <div id="customDateRangeTo" class="hidden">
+                            <label for="dateTo" class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">To</label>
+                            <input id="dateTo" type="date" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="urlSearch" class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">URL Search</label>
+                        <div class="flex items-center gap-2">
+                            <input id="urlSearch" type="text" placeholder="Search domain or URL..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                            <button id="clearFiltersBtn" class="px-3 py-2 rounded-lg text-sm font-medium border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4 text-sm text-gray-600" id="historyCountText"></div>
+
+                <div id="historyTableContainer" class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200" id="historyTable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date &amp; Time</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Result</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="historyTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noHistoryMessage" class="hidden text-center text-gray-500 py-8">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p id="noHistoryTitle" class="text-lg">No search history available</p>
+                    <p id="noHistorySubtitle" class="text-sm text-gray-400 mt-2">Your analyzed URLs will appear here</p>
+                    <a id="scanFirstLink" href="scan.html" class="inline-block mt-4 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-medium transition">Scan Your First URL</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Prediction Explanation Modal -->
+<div id="explanationModal" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm">
+    <div class="h-full w-full flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden explanation-modal-card">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-indigo-50 to-cyan-50 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-900">Phishing Feature Insights</h3>
+                    <p class="text-sm text-gray-600">Why this URL was flagged by feature analysis</p>
+                </div>
+                <button onclick="closeExplanationModal()" class="text-gray-500 hover:text-gray-700" aria-label="Close details card">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="explanationBody" class="p-6 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <button
+        id="chatToggleBtn"
+        onclick="toggleChatWidget()"
+        class="h-14 w-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition transform hover:scale-105"
+        aria-label="Open URL Predictor Chatbot"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-4 4v-4z" />
+        </svg>
+    </button>
+</div>
+
+<!-- Chatbot Widget -->
+<div id="chatWidget" class="hidden fixed bottom-24 right-6 w-[92vw] max-w-sm md:max-w-md h-[70vh] max-h-[560px] z-50 chat-widget-normal">
+    <div class="h-full bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+        <div class="bg-indigo-600 px-4 py-3 text-white flex items-center justify-between">
+            <div>
+                <h4 class="font-semibold text-sm">URL Predictor Chatbot</h4>
+                <p class="text-xs text-indigo-100">Phishing guidance and platform help</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleChatMaximize()" id="chatMaximizeBtn" class="text-indigo-100 hover:text-white" aria-label="Maximize chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" />
+                    </svg>
+                </button>
+                <button onclick="toggleChatWidget()" class="text-indigo-100 hover:text-white" aria-label="Close chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+        <div id="chatError" class="hidden px-4 py-2 text-xs text-red-700 bg-red-50 border-t border-red-100"></div>
+        <div class="p-3 border-t border-gray-200 bg-white">
+            <div class="flex items-end gap-2">
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Ask about phishing, URLs, or dashboard features..."
+                    class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                    id="chatSendBtn"
+                    onclick="sendChatMessage()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .chat-widget-maximized {
+        position: fixed !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important;
+    }
+    .chat-widget-maximized .h-full {
+        height: 100vh !important;
+    }
+
+    .info-icon-btn {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 9999px;
+        border: 1px solid #6366f1;
+        color: #4f46e5;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: #eef2ff;
+        transition: all 0.2s ease;
+    }
+
+    .info-icon-btn:hover {
+        background: #4f46e5;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    
+    .result-with-info {
+        width: 16rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .impact-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 9999px;
+        padding: 0.2rem 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    .impact-high {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+
+    .impact-medium {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+
+    .impact-low {
+        background-color: #dbeafe;
+        color: #1e3a8a;
+    }
+
+    .explanation-modal-card {
+        animation: modalPop 0.25s ease;
+    }
+
+    @keyframes modalPop {
+        from {
+            opacity: 0;
+            transform: translateY(8px) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+</style>
+
+<script>
+    const API_BASE_URL = "http://127.0.0.1:8000";
+    let chatInitialized = false;
+    let chatLoading = false;
+    let chatMaximized = false;
+    let explanationLoading = false;
+    let predictionLookup = {};
+    let allPredictions = [];
+
+    window.addEventListener('load', function () {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const userInfo = document.getElementById('userInfo');
+        const authButtons = document.getElementById('authButtons');
+        const userName = document.getElementById('userName');
+
+        if (user) {
+            userName.textContent = `Welcome, ${user.full_name}`;
+            userInfo.classList.remove('hidden');
+            authButtons.classList.add('hidden');
+            loadUserHistory(user);
+        } else {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        document.getElementById('resultFilter').addEventListener('change', applyFilters);
+        document.getElementById('dateRangeFilter').addEventListener('change', function () {
+            const showCustom = this.value === 'custom';
+            document.getElementById('customDateRange').classList.toggle('hidden', !showCustom);
+            document.getElementById('customDateRangeTo').classList.toggle('hidden', !showCustom);
+            applyFilters();
+        });
+        document.getElementById('dateFrom').addEventListener('change', applyFilters);
+        document.getElementById('dateTo').addEventListener('change', applyFilters);
+        document.getElementById('confidenceMin').addEventListener('input', applyFilters);
+        document.getElementById('confidenceMax').addEventListener('input', applyFilters);
+        document.getElementById('urlSearch').addEventListener('input', applyFilters);
+        document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+    });
+
+    function logout() {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+    }
+
+    function getCurrentUserId(user) {
+        const rawId = user && (user.id ?? user.user_id);
+        const parsed = Number(rawId);
+        return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    async function loadUserHistory(user) {
+        try {
+            const userId = getCurrentUserId(user);
+            const params = new URLSearchParams();
+            if (userId !== null) {
+                params.set('user_id', String(userId));
+            }
+            if (user && user.email) {
+                params.set('email', user.email);
+            }
+
+            const response = await fetch(`${API_BASE_URL}/history/predictions?${params.toString()}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (response.ok) {
+                const predictions = await response.json();
+                if (predictions.length > 0) {
+                    allPredictions = predictions;
+                    applyFilters();
+                } else {
+                    allPredictions = [];
+                    updateHistoryTable([]);
+                }
+            } else {
+                allPredictions = [];
+                updateHistoryTable([]);
+            }
+        } catch (error) {
+            console.error('Error loading history:', error);
+            allPredictions = [];
+            updateHistoryTable([]);
+        }
+    }
+
+    function clearFilters() {
+        document.getElementById('resultFilter').value = 'all';
+        document.getElementById('dateRangeFilter').value = 'all';
+        document.getElementById('dateFrom').value = '';
+        document.getElementById('dateTo').value = '';
+        document.getElementById('confidenceMin').value = '0';
+        document.getElementById('confidenceMax').value = '100';
+        document.getElementById('urlSearch').value = '';
+        document.getElementById('customDateRange').classList.add('hidden');
+        document.getElementById('customDateRangeTo').classList.add('hidden');
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const resultFilter = document.getElementById('resultFilter').value;
+        const dateRangeFilter = document.getElementById('dateRangeFilter').value;
+        const dateFrom = document.getElementById('dateFrom').value;
+        const dateTo = document.getElementById('dateTo').value;
+        const confidenceMinRaw = Number(document.getElementById('confidenceMin').value);
+        const confidenceMaxRaw = Number(document.getElementById('confidenceMax').value);
+        const searchValue = document.getElementById('urlSearch').value.trim().toLowerCase();
+
+        const confidenceMin = Number.isFinite(confidenceMinRaw) ? Math.min(Math.max(confidenceMinRaw, 0), 100) : 0;
+        const confidenceMax = Number.isFinite(confidenceMaxRaw) ? Math.min(Math.max(confidenceMaxRaw, 0), 100) : 100;
+        const lowerConfidence = Math.min(confidenceMin, confidenceMax);
+        const upperConfidence = Math.max(confidenceMin, confidenceMax);
+        const now = new Date();
+
+        const filtered = allPredictions.filter(prediction => {
+            const isPhishing = String(prediction.result || '').toLowerCase().includes('phishing');
+            const confidencePercent = Number(prediction.confidence || 0) * 100;
+            const predictionDate = new Date(prediction.created_at);
+            const predictionStart = new Date(predictionDate);
+            predictionStart.setHours(0, 0, 0, 0);
+
+            if (resultFilter === 'phishing' && !isPhishing) return false;
+            if (resultFilter === 'legitimate' && isPhishing) return false;
+
+            if (dateRangeFilter === 'today') {
+                const startOfToday = new Date(now);
+                startOfToday.setHours(0, 0, 0, 0);
+                if (predictionStart < startOfToday) return false;
+            }
+
+            if (dateRangeFilter === '7days') {
+                const startDate = new Date(now);
+                startDate.setDate(startDate.getDate() - 7);
+                startDate.setHours(0, 0, 0, 0);
+                if (predictionDate < startDate) return false;
+            }
+
+            if (dateRangeFilter === '30days') {
+                const startDate = new Date(now);
+                startDate.setDate(startDate.getDate() - 30);
+                startDate.setHours(0, 0, 0, 0);
+                if (predictionDate < startDate) return false;
+            }
+
+            if (dateRangeFilter === 'custom') {
+                if (dateFrom) {
+                    const from = new Date(dateFrom);
+                    from.setHours(0, 0, 0, 0);
+                    if (predictionDate < from) return false;
+                }
+                if (dateTo) {
+                    const to = new Date(dateTo);
+                    to.setHours(23, 59, 59, 999);
+                    if (predictionDate > to) return false;
+                }
+            }
+
+            if (confidencePercent < lowerConfidence || confidencePercent > upperConfidence) return false;
+            if (searchValue && !String(prediction.url || '').toLowerCase().includes(searchValue)) return false;
+
+            return true;
+        });
+
+        updateHistoryTable(filtered);
+        updateHistoryCount(filtered.length, allPredictions.length);
+    }
+
+    function updateHistoryCount(filteredCount, totalCount) {
+        const textNode = document.getElementById('historyCountText');
+        if (totalCount === 0) {
+            textNode.textContent = '';
+            return;
+        }
+        textNode.textContent = `Showing ${filteredCount} of ${totalCount} records`;
+    }
+
+    function updateHistoryTable(predictions) {
+        const tableBody = document.getElementById('historyTableBody');
+        tableBody.innerHTML = '';
+        predictionLookup = {};
+
+        if (predictions.length === 0) {
+            const hasData = allPredictions.length > 0;
+            document.getElementById('noHistoryTitle').textContent = hasData ? 'No matching results' : 'No search history available';
+            document.getElementById('noHistorySubtitle').textContent = hasData
+                ? 'Try adjusting result type, date range, confidence, or search text.'
+                : 'Your analyzed URLs will appear here';
+            document.getElementById('scanFirstLink').classList.toggle('hidden', hasData);
+            document.getElementById('noHistoryMessage').classList.remove('hidden');
+            document.getElementById('historyTableContainer').classList.add('hidden');
+            return;
+        }
+
+        predictions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        predictions.forEach(prediction => {
+            predictionLookup[prediction.id] = prediction;
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-gray-50 transition';
+            const isPhishing = prediction.result.includes('Phishing');
+            const confidence = (prediction.confidence * 100).toFixed(2);
+            const timestamp = new Date(prediction.created_at).toLocaleString();
+
+            row.innerHTML = `
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${timestamp}</td>
+                <td class="px-6 py-4 text-sm text-gray-900 max-w-xs truncate" title="${escapeHtml(prediction.url)}">${escapeHtml(prediction.url)}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                    <div class="result-with-info">
+                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${isPhishing ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">
+                        ${prediction.result}
+                        </span>
+                        <button class="info-icon-btn" title="View phishing feature details" onclick="openExplanationModal(${prediction.id})">i</button>
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${confidence}%</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        document.getElementById('noHistoryMessage').classList.add('hidden');
+        document.getElementById('historyTableContainer').classList.remove('hidden');
+    }
+
+    function toggleChatWidget() {
+        const widget = document.getElementById('chatWidget');
+        widget.classList.toggle('hidden');
+        if (!chatInitialized) {
+            addChatMessage('bot', 'Hello! I am your URL Predictor Chatbot. Ask me about phishing attacks, suspicious URL signs, why a URL may be flagged, or how to use the platform.');
+            chatInitialized = true;
+        }
+    }
+
+    function toggleChatMaximize() {
+        const widget = document.getElementById('chatWidget');
+        const maximizeBtn = document.getElementById('chatMaximizeBtn');
+        chatMaximized = !chatMaximized;
+        if (chatMaximized) {
+            widget.classList.add('chat-widget-maximized');
+            widget.classList.remove('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10H3L3 20h20V10h-10m0 0V3m0 7l7-7" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Restore chatbot');
+        } else {
+            widget.classList.remove('chat-widget-maximized');
+            widget.classList.add('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Maximize chatbot');
+        }
+    }
+
+    function escapeChatHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getImpactClass(impact) {
+        const key = String(impact || '').toLowerCase();
+        if (key === 'high') return 'impact-high';
+        if (key === 'medium') return 'impact-medium';
+        return 'impact-low';
+    }
+
+    function buildFallbackExplanation(prediction) {
+        const url = String(prediction?.url || '');
+        const lowerUrl = url.toLowerCase();
+        const confidence = Number(prediction?.confidence || 0);
+        const isPhishing = String(prediction?.result || '').toLowerCase().includes('phishing');
+
+        const parsed = (() => {
+            try {
+                return new URL(url);
+            } catch (_) {
+                return null;
+            }
+        })();
+
+        const hostname = parsed ? parsed.hostname : '';
+        const path = parsed ? parsed.pathname : '';
+
+        const signals = [];
+
+        if (/^\d+\.\d+\.\d+\.\d+$/.test(hostname)) {
+            signals.push({
+                feature: 'IP Address in Domain',
+                value: 'Detected',
+                impact: 'High',
+                explanation: 'Legitimate sites usually use domain names; direct IP links are often suspicious.'
+            });
+        }
+
+        if (/(bit\.ly|tinyurl\.com|goo\.gl|t\.co|cutt\.ly)/.test(lowerUrl)) {
+            signals.push({
+                feature: 'URL Shortener',
+                value: 'Detected',
+                impact: 'High',
+                explanation: 'Shortened links can hide the true destination and are commonly abused in phishing.'
+            });
+        }
+
+        if (hostname.includes('xn--')) {
+            signals.push({
+                feature: 'Punycode Domain',
+                value: 'Detected',
+                impact: 'High',
+                explanation: 'Punycode can be used in homograph attacks to mimic trusted domains.'
+            });
+        }
+
+        if (hostname.includes('-')) {
+            signals.push({
+                feature: 'Hyphenated Domain',
+                value: 'Detected',
+                impact: 'Medium',
+                explanation: 'Hyphenated domains can imitate known brands and are frequently used in fake pages.'
+            });
+        }
+
+        if (url.length > 75) {
+            signals.push({
+                feature: 'Long URL Length',
+                value: String(url.length),
+                impact: 'Medium',
+                explanation: 'Very long URLs can hide malicious patterns inside complex query strings and paths.'
+            });
+        }
+
+        const subdomains = hostname ? hostname.split('.').length - 2 : 0;
+        if (subdomains >= 3) {
+            signals.push({
+                feature: 'Many Subdomains',
+                value: String(subdomains),
+                impact: 'Medium',
+                explanation: 'Too many subdomains can indicate crafted phishing infrastructure.'
+            });
+        }
+
+        if (path && /\.(exe|zip|rar)$/i.test(path)) {
+            signals.push({
+                feature: 'Risky File Extension',
+                value: path,
+                impact: 'Medium',
+                explanation: 'Executable or archive links can be associated with malware delivery.'
+            });
+        }
+
+        if (url.includes('@')) {
+            signals.push({
+                feature: '@ Symbol in URL',
+                value: 'Detected',
+                impact: 'High',
+                explanation: 'The @ symbol can hide the real destination by ignoring text before it.'
+            });
+        }
+
+        if (!isPhishing) {
+            if (signals.length === 0) {
+                signals.push({
+                    feature: 'No Major Suspicious Pattern',
+                    value: 'Observed',
+                    impact: 'Low',
+                    explanation: 'The URL structure appears normal and does not show strong phishing indicators.'
+                });
+            } else {
+                signals.push({
+                    feature: 'Model Outcome Context',
+                    value: 'Legitimate',
+                    impact: 'Low',
+                    explanation: 'Some minor patterns exist, but overall model evidence favored a legitimate classification.'
+                });
+            }
+        } else if (signals.length === 0) {
+            signals.push({
+                feature: 'Model Outcome Context',
+                value: 'Phishing',
+                impact: 'Medium',
+                explanation: 'The model detected phishing-related behavior from combined URL features, even without a single dominant rule trigger.'
+            });
+        }
+
+        const highCount = signals.filter(s => s.impact === 'High').length;
+        const mediumCount = signals.filter(s => s.impact === 'Medium').length;
+        const risk_level = isPhishing
+            ? (confidence >= 0.85 || highCount >= 2 ? 'High' : (confidence >= 0.65 || highCount >= 1 || mediumCount >= 2 ? 'Medium' : 'Low'))
+            : 'Low';
+
+        return {
+            prediction_id: prediction?.id,
+            url,
+            result: prediction?.result || 'Unknown',
+            confidence,
+            risk_level,
+            signals
+        };
+    }
+
+    function renderExplanationData(data) {
+        const body = document.getElementById('explanationBody');
+        const confidencePercent = (Number(data.confidence || 0) * 100).toFixed(2);
+        const signals = Array.isArray(data.signals) ? data.signals : [];
+
+        const signalRows = signals.map(signal => `
+            <div class="border border-gray-200 rounded-xl p-4 bg-white">
+                <div class="flex items-center justify-between gap-3 mb-2">
+                    <p class="text-sm font-semibold text-gray-900">${escapeHtml(signal.feature || 'Signal')}</p>
+                    <span class="impact-badge ${getImpactClass(signal.impact)}">${escapeHtml(signal.impact || 'Low')}</span>
+                </div>
+                <p class="text-xs text-gray-500 mb-1">Observed value: <span class="font-medium text-gray-700">${escapeHtml(signal.value || 'N/A')}</span></p>
+                <p class="text-sm text-gray-700">${escapeHtml(signal.explanation || 'No explanation available.')}</p>
+            </div>
+        `).join('');
+
+        body.innerHTML = `
+            <div class="mb-4 rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+                <p class="text-xs text-indigo-700 font-semibold uppercase tracking-wide mb-2">Prediction Summary</p>
+                <p class="text-sm text-gray-900 mb-1"><span class="font-semibold">URL:</span> ${escapeHtml(data.url || '')}</p>
+                <p class="text-sm text-gray-900 mb-1"><span class="font-semibold">Result:</span> ${escapeHtml(data.result || '')}</p>
+                <p class="text-sm text-gray-900 mb-1"><span class="font-semibold">Confidence:</span> ${confidencePercent}%</p>
+                <p class="text-sm text-gray-900"><span class="font-semibold">Risk Level:</span> ${escapeHtml(data.risk_level || 'Low')}</p>
+            </div>
+            <div class="space-y-3">
+                ${signalRows}
+            </div>
+        `;
+    }
+
+    function closeExplanationModal() {
+        document.getElementById('explanationModal').classList.add('hidden');
+    }
+
+    async function openExplanationModal(predictionId) {
+        if (explanationLoading) return;
+        explanationLoading = true;
+
+        const modal = document.getElementById('explanationModal');
+        const body = document.getElementById('explanationBody');
+        modal.classList.remove('hidden');
+        body.innerHTML = '<div class="text-sm text-gray-600">Loading feature insights...</div>';
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/predictions/${predictionId}/explanation`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                renderExplanationData(data);
+            } else {
+                const fallbackData = buildFallbackExplanation(predictionLookup[predictionId] || {});
+                renderExplanationData(fallbackData);
+            }
+        } catch (error) {
+            const fallbackData = buildFallbackExplanation(predictionLookup[predictionId] || {});
+            renderExplanationData(fallbackData);
+        } finally {
+            explanationLoading = false;
+        }
+    }
+
+    function formatChatMessage(text) {
+        return escapeChatHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-gray-900">$1</strong>')
+            .replace(/\n/g, '<br>');
+    }
+
+    function addChatMessage(sender, text) {
+        const chatMessages = document.getElementById('chatMessages');
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+            ? 'max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-indigo-600 text-white shadow'
+            : 'max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-white text-gray-800 border border-gray-200 shadow-sm';
+        if (sender === 'bot') {
+            bubble.innerHTML = formatChatMessage(text);
+        } else {
+            bubble.innerHTML = escapeChatHtml(text).replace(/\n/g, '<br>');
+        }
+        wrapper.appendChild(bubble);
+        chatMessages.appendChild(wrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setChatLoading(isLoading) {
+        chatLoading = isLoading;
+        const sendBtn = document.getElementById('chatSendBtn');
+        const chatInput = document.getElementById('chatInput');
+        sendBtn.disabled = isLoading;
+        chatInput.disabled = isLoading;
+        sendBtn.textContent = isLoading ? 'Sending...' : 'Send';
+    }
+
+    function showChatError(message) {
+        const errorBar = document.getElementById('chatError');
+        errorBar.textContent = message;
+        errorBar.classList.remove('hidden');
+    }
+
+    function clearChatError() {
+        document.getElementById('chatError').classList.add('hidden');
+    }
+
+    async function sendChatMessage() {
+        if (chatLoading) return;
+        const chatInput = document.getElementById('chatInput');
+        const message = chatInput.value.trim();
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!message) return;
+
+        clearChatError();
+        addChatMessage('user', message);
+        chatInput.value = '';
+        setChatLoading(true);
+
+        try {
+            const payload = {
+                message,
+                user_id: user ? user.id : null,
+                context: 'History page. User is reviewing their previously scanned URLs.'
+            };
+            const response = await fetch(`${API_BASE_URL}/chatbot/query`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                let reason = `Chatbot request failed with status ${response.status}`;
+                try {
+                    const errBody = await response.json();
+                    if (errBody && errBody.detail) reason = errBody.detail;
+                } catch (_) {}
+                throw new Error(reason);
+            }
+            const data = await response.json();
+            addChatMessage('bot', data.reply || 'I could not generate a response right now.');
+            if (data.source && String(data.source).startsWith('fallback')) {
+                showChatError(`AI provider issue detected (${data.source}). Check GEMINI_API_KEY and model access.`);
+            }
+        } catch (error) {
+            showChatError(error.message || 'Unable to contact chatbot service.');
+            addChatMessage('bot', 'I am having trouble connecting right now. Please try again in a moment.');
+        } finally {
+            setChatLoading(false);
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeExplanationModal();
+        }
+    });
+
+    document.getElementById('explanationModal').addEventListener('click', function(event) {
+        if (event.target.id === 'explanationModal') {
+            closeExplanationModal();
+        }
+    });
+</script>
+</body>
+</html>
+
+
+
+
+

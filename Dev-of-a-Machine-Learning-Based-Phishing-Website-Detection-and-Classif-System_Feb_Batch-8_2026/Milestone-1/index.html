@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+
+        input {
+            width: 400px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Phishing Website Detection</h1>
+
+    <input type="text" id="urlInput" placeholder="Enter URL here" />
+    <br><br>
+    <button onclick="checkURL()">Check</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function checkURL() {
+            const url = document.getElementById("urlInput").value;
+
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ url: url })
+            });
+
+            const data = await response.json();
+
+            console.log(data);
+
+if (data.confidence !== undefined) {
+    document.getElementById("result").innerText =
+        data.prediction + " (Confidence: " + 
+        (Number(data.confidence) * 100).toFixed(2) + "%)";
+} else {
+    document.getElementById("result").innerText = data.prediction;
+}
+
+        }
+    </script>
+
+</body>
+</html>

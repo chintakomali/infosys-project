@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ml-based-phishing-url-predictor
+    env: python
+    rootDir: Milestone-2/Backend
+    plan: free
+    buildCommand: pip install --upgrade pip setuptools wheel ; pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: models/gemini-2.5-flash

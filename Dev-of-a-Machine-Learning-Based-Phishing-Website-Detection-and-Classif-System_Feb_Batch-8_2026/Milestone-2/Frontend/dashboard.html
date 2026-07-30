@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - URLPredictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- Top Navbar -->
+<nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-30 h-16">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div class="flex justify-between items-center h-full">
+            <div class="flex items-center">
+                <a href="dashboard.html" class="text-2xl font-bold text-indigo-600">URLPredictor</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div id="userInfo" class="hidden">
+                    <span id="userName" class="text-gray-700 mr-4 font-medium text-sm"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium transition">Logout</button>
+                </div>
+                <div id="authButtons" class="space-x-2">
+                    <a href="login.html" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Sign In</a>
+                    <a href="registration.html" class="bg-indigo-600 text-white hover:bg-indigo-700 px-4 py-2 rounded-md text-sm font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Layout -->
+<div class="flex" style="min-height: 100vh; padding-top: 4rem;">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-indigo-800 text-white flex flex-col fixed left-0 bottom-0 z-20 shadow-xl" style="top: 4rem;">
+        <div class="px-6 py-5 border-b border-indigo-700">
+            <p class="text-xs uppercase tracking-widest text-indigo-300 font-semibold">Navigation Bar</p>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            <!-- Dashboard (active) -->
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white border-l-4 border-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Dashboard
+            </a>
+            <!-- Scan URL -->
+            <a href="scan.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Scan URL
+            </a>
+            <!-- Analyze -->
+            <a href="analyze.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Analyze
+            </a>
+            <!-- History -->
+            <a href="history.html" class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition text-indigo-200 hover:bg-indigo-700 hover:text-white">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                History
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 bg-gradient-to-br from-cyan-50 to-blue-100 p-8 overflow-y-auto" style="margin-left: 16rem;">
+
+        <!-- Hero Section -->
+        <div class="mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Welcome to URLPredictor</h1>
+            <p class="text-lg text-gray-600">Your intelligent machine-learning powered phishing detection platform.</p>
+        </div>
+
+        <!-- How to Use Steps -->
+        <div class="mb-10">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">How to Use This Platform</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                <!-- Step 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-indigo-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-lg flex-shrink-0">1</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Register &amp; Login</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Create a free account on the Sign Up page, then sign in to unlock all features including history tracking and analytics.</p>
+                    <a href="registration.html" class="inline-block mt-4 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Go to Sign Up →</a>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-blue-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg flex-shrink-0">2</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Scan a URL</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Navigate to <strong>Scan URL</strong> in the sidebar. Paste or type any URL you want to verify into the input field.</p>
+                    <a href="scan.html" class="inline-block mt-4 text-sm text-blue-600 hover:text-blue-800 font-medium">Go to Scan URL →</a>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-cyan-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-700 font-bold text-lg flex-shrink-0">3</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Instant ML Analysis</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Click <strong>Check URL</strong> and our machine learning model will analyze the URL in real-time, checking dozens of features.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-green-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-lg flex-shrink-0">4</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Understand the Result</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">The result is displayed as <span class="text-green-700 font-medium">Legitimate</span> or <span class="text-red-600 font-medium">Phishing</span>, along with a confidence score as a percentage.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-violet-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 font-bold text-lg flex-shrink-0">5</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Analyze Your Trends</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Visit the <strong>Analyze</strong> page to view a pie chart of phishing vs. legitimate URLs and a day-wise bar chart for the last 7 days.</p>
+                    <a href="analyze.html" class="inline-block mt-4 text-sm text-violet-600 hover:text-violet-800 font-medium">Go to Analyze →</a>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="bg-white rounded-xl shadow-md p-6 info-card border-t-4 border-orange-500">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-lg flex-shrink-0">6</div>
+                        <h3 class="text-lg font-semibold text-gray-800">Review Your History</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Go to the <strong>History</strong> page to see a full table of all URLs you have previously scanned, including timestamps, results, and confidence scores.</p>
+                    <a href="history.html" class="inline-block mt-4 text-sm text-orange-600 hover:text-orange-800 font-medium">Go to History →</a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <button
+        id="chatToggleBtn"
+        onclick="toggleChatWidget()"
+        class="h-14 w-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition transform hover:scale-105"
+        aria-label="Open URL Predictor Chatbot"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-4 4v-4z" />
+        </svg>
+    </button>
+</div>
+
+<!-- Chatbot Widget -->
+<div id="chatWidget" class="hidden fixed bottom-24 right-6 w-[92vw] max-w-sm md:max-w-md h-[70vh] max-h-[560px] z-50 chat-widget-normal">
+    <div class="h-full bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+        <div class="bg-indigo-600 px-4 py-3 text-white flex items-center justify-between">
+            <div>
+                <h4 class="font-semibold text-sm">URL Predictor Chatbot</h4>
+                <p class="text-xs text-indigo-100">Phishing guidance and platform help</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleChatMaximize()" id="chatMaximizeBtn" class="text-indigo-100 hover:text-white" aria-label="Maximize chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" />
+                    </svg>
+                </button>
+                <button onclick="toggleChatWidget()" class="text-indigo-100 hover:text-white" aria-label="Close chatbot">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+        <div id="chatError" class="hidden px-4 py-2 text-xs text-red-700 bg-red-50 border-t border-red-100"></div>
+        <div class="p-3 border-t border-gray-200 bg-white">
+            <div class="flex items-end gap-2">
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Ask about phishing, URLs, or dashboard features..."
+                    class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                    id="chatSendBtn"
+                    onclick="sendChatMessage()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .chat-widget-maximized {
+        position: fixed !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important;
+    }
+    .chat-widget-maximized .h-full {
+        height: 100vh !important;
+    }
+</style>
+
+<script>
+    const API_BASE_URL = "http://127.0.0.1:8000";
+    let chatInitialized = false;
+    let chatLoading = false;
+    let chatMaximized = false;
+
+    window.addEventListener('load', function () {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const userInfo = document.getElementById('userInfo');
+        const authButtons = document.getElementById('authButtons');
+        const userName = document.getElementById('userName');
+
+        if (user) {
+            userName.textContent = `Welcome, ${user.full_name}`;
+            userInfo.classList.remove('hidden');
+            authButtons.classList.add('hidden');
+        } else {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    });
+
+    function logout() {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+    }
+
+    function toggleChatWidget() {
+        const widget = document.getElementById('chatWidget');
+        widget.classList.toggle('hidden');
+        if (!chatInitialized) {
+            addChatMessage('bot', 'Hello! I am your URL Predictor Chatbot. Ask me about phishing attacks, suspicious URL signs, why a URL may be flagged, or how to use the platform.');
+            chatInitialized = true;
+        }
+    }
+
+    function toggleChatMaximize() {
+        const widget = document.getElementById('chatWidget');
+        const maximizeBtn = document.getElementById('chatMaximizeBtn');
+        chatMaximized = !chatMaximized;
+        if (chatMaximized) {
+            widget.classList.add('chat-widget-maximized');
+            widget.classList.remove('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10H3L3 20h20V10h-10m0 0V3m0 7l7-7" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Restore chatbot');
+        } else {
+            widget.classList.remove('chat-widget-maximized');
+            widget.classList.add('chat-widget-normal');
+            maximizeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6v4m12 0h-4v-4m0 12h4v-4m-12 0h4v4" /></svg>`;
+            maximizeBtn.setAttribute('aria-label', 'Maximize chatbot');
+        }
+    }
+
+    function escapeChatHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatChatMessage(text) {
+        return escapeChatHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-gray-900">$1</strong>')
+            .replace(/\n/g, '<br>');
+    }
+
+    function addChatMessage(sender, text) {
+        const chatMessages = document.getElementById('chatMessages');
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+        const bubble = document.createElement('div');
+        bubble.className = sender === 'user'
+            ? 'max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-indigo-600 text-white shadow'
+            : 'max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed bg-white text-gray-800 border border-gray-200 shadow-sm';
+        if (sender === 'bot') {
+            bubble.innerHTML = formatChatMessage(text);
+        } else {
+            bubble.innerHTML = escapeChatHtml(text).replace(/\n/g, '<br>');
+        }
+        wrapper.appendChild(bubble);
+        chatMessages.appendChild(wrapper);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setChatLoading(isLoading) {
+        chatLoading = isLoading;
+        const sendBtn = document.getElementById('chatSendBtn');
+        const chatInput = document.getElementById('chatInput');
+        sendBtn.disabled = isLoading;
+        chatInput.disabled = isLoading;
+        sendBtn.textContent = isLoading ? 'Sending...' : 'Send';
+    }
+
+    function showChatError(message) {
+        const errorBar = document.getElementById('chatError');
+        errorBar.textContent = message;
+        errorBar.classList.remove('hidden');
+    }
+
+    function clearChatError() {
+        document.getElementById('chatError').classList.add('hidden');
+    }
+
+    async function sendChatMessage() {
+        if (chatLoading) return;
+        const chatInput = document.getElementById('chatInput');
+        const message = chatInput.value.trim();
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!message) return;
+
+        clearChatError();
+        addChatMessage('user', message);
+        chatInput.value = '';
+        setChatLoading(true);
+
+        try {
+            const payload = {
+                message,
+                user_id: user ? user.id : null,
+                context: 'Dashboard home page. User is viewing platform usage steps.'
+            };
+            const response = await fetch(`${API_BASE_URL}/chatbot/query`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+                let reason = `Chatbot request failed with status ${response.status}`;
+                try {
+                    const errBody = await response.json();
+                    if (errBody && errBody.detail) reason = errBody.detail;
+                } catch (_) {}
+                throw new Error(reason);
+            }
+            const data = await response.json();
+            addChatMessage('bot', data.reply || 'I could not generate a response right now.');
+            if (data.source && String(data.source).startsWith('fallback')) {
+                showChatError(`AI provider issue detected (${data.source}). Check GEMINI_API_KEY and model access.`);
+            }
+        } catch (error) {
+            showChatError(error.message || 'Unable to contact chatbot service.');
+            addChatMessage('bot', 'I am having trouble connecting right now. Please try again in a moment.');
+        } finally {
+            setChatLoading(false);
+        }
+    }
+</script>
+</body>
+</html>
